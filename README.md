@@ -2,7 +2,7 @@
 
 A Home Assistant custom integration for controlling an Enphase IQ Battery through its local IQ Gateway. Choose **Charge from grid**, **Discharge to grid**, **Restrict discharge**, or **Zero Net**. Only one mode can be selected at a time. The integration can run alongside Enphase monitoring.
 
-**Version 0.4.1** improves Automatic sign-in and supports scheduler reads on gateways that return `HTTP/1.1 0`. If Automatic failed on an earlier version, use **Reconfigure → Automatic** on your existing entry. The setup form now shows which step failed and the HTTP status when available. [Successful Home Assistant 2026.11 retest](https://github.com/chinedu40/enphase-iq-battery-local-control/issues/3#issuecomment-7597533163)
+**Version 0.4.2** fixes “The local gateway could not be read” during setup on IQ Gateway firmware D8.3.5427. If this started after upgrading to 0.4.1, update the integration and restart Home Assistant. Keep your existing entry and token. [What changed](CHANGELOG.md)
 
 [![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=chinedu40&repository=enphase-iq-battery-local-control&category=integration)
 

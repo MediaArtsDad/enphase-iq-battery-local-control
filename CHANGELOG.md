@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+
+- Fix a setup failure on IQ Gateway firmware D8.3.5427. The scheduler reader now accepts the gateway's single trailing space after `HTTP/1.1 0`. This change applies only to `GET /ivp/sc/sched`. Authentication, certificate checks and battery commands are unchanged.
+- Thanks to [MediaArtsDad](https://github.com/MediaArtsDad) for [reporting the problem](https://github.com/chinedu40/enphase-iq-battery-local-control/issues/5), [contributing the fix](https://github.com/chinedu40/enphase-iq-battery-local-control/pull/6) and testing it on the affected gateway.
+
 ## 0.4.1
 
 - Adapt the compatibility fix from PR #2 for gateways that return the exact malformed status line `HTTP/1.1 0` on `GET /ivp/sc/sched`. Commands keep the normal HTTP transport and are never replayed.

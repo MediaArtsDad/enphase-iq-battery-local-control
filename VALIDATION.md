@@ -1,10 +1,16 @@
+# v0.4.2 validation
+
+The regression test in [PR #6](https://github.com/chinedu40/enphase-iq-battery-local-control/pull/6) reproduces the setup failure on 0.4.1 and passes on 0.4.2. The scheduler reader accepts `HTTP/1.1 0` with or without one trailing ASCII space on `GET /ivp/sc/sched`. The tests still reject other malformed status lines and verify that the fallback is unavailable for commands.
+
+[MediaArtsDad reported](https://github.com/chinedu40/enphase-iq-battery-local-control/issues/5) that the fix restored setup and 30-second scheduler reads with a manual token on IQ Gateway firmware D8.3.5427 and Home Assistant Core 2026.12.2. The automated tests use simulated gateway responses. [Read-only upgrade checks](TESTING.md)
+
 # v0.4.1 validation
 
 Version 0.4.1 uses the runtime code and tests from [Build A](https://github.com/chinedu40/enphase-iq-battery-local-control/commit/a17cfd5b243737e5609e36e9313674c51b861693). The suite passed **380 tests and 11 subtests** with Python 3.14.2 and Home Assistant 2026.10.2, with external sockets blocked and 95% statement coverage. Ruff lint and formatting checks passed.
 
 ## Scheduler-read fallback
 
-Tests exercise the malformed `HTTP/1.1 0` status line reported for `GET /ivp/sc/sched`. Only that scheduler GET can use the tolerant reader after the normal client's bad-status-line error. The reader accepts exactly `HTTP/1.1 0` or `HTTP/1.1 0 ` (trailing space, as sent by D8.3.5427) or a normally formed HTTP status, retains status/error handling and scheduler schema validation, and rejects other malformed replies.
+Tests exercise the malformed `HTTP/1.1 0` status line reported for `GET /ivp/sc/sched`. Only that scheduler GET can use the tolerant reader after the normal client's bad-status-line error. The reader accepts the exact zero-status line or a normally formed HTTP status, retains status/error handling and scheduler schema validation, and rejects other malformed replies.
 
 Coverage includes certificate mismatch before request bytes are sent, normal TLS verification without a pin, response time and size bounds, malformed and ambiguous HTTP framing, truncated responses, and chunked bodies. Debug errors contain fixed categories rather than response text or request credentials. Other local paths and cloud requests cannot use this fallback. If a command acknowledgement cannot be parsed, the controller reads back the mode and sends no further command.
 
